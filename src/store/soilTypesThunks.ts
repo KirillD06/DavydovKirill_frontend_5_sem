@@ -5,6 +5,7 @@ import type { PublishSoilTypeDto, SoilTypeResponseDto } from "../api/generated/b
 import { errorMessage } from "../api/errors";
 import { SOIL_TYPES, filterSoilTypes, findSoilType, nextSoilType } from "../data/soil-types";
 import type { SoilType } from "../types/soil-type";
+import { pagesMode } from "../runtime";
 import type { User } from "../api/users";
 
 const soilTypesApi = new Api({ baseURL: "/", timeout: 6000 }).api;
@@ -47,6 +48,7 @@ function normalize(soil: SoilTypeResponseDto, user: User | null): SoilType {
 export const loadSoilTypes = soilThunk<SoilResult<SoilType[]>, number>(
   "soilTypes/loadCatalog",
   async (maxLoosening, { signal, getState, rejectWithValue }) => {
+    if (pagesMode) return { data: filterSoilTypes(maxLoosening), source: "mock" };
     const { user } = getState().auth;
     try {
       const { data } = await soilTypesApi.soilTypesApiControllerList({ maxLoosening }, { signal });
@@ -60,9 +62,19 @@ export const loadSoilTypes = soilThunk<SoilResult<SoilType[]>, number>(
   },
 );
 
+function mockFeed(query: FeedQuery): SoilResult<SoilType | null> {
+  const soil = query.id === undefined
+    ? SOIL_TYPES[0]
+    : query.next
+      ? nextSoilType(query.id, SOIL_TYPES)
+      : findSoilType(String(query.id));
+  return { data: soil ?? null, source: "mock" };
+}
+
 export const loadSoilType = soilThunk<SoilResult<SoilType | null>, FeedQuery>(
   "soilTypes/loadFeed",
   async (query, { signal, getState, rejectWithValue }) => {
+    if (pagesMode) return mockFeed(query);
     const { user } = getState().auth;
     try {
       const { data } = await soilTypesApi.soilTypesApiControllerFeed(query, { signal });
@@ -71,14 +83,7 @@ export const loadSoilType = soilThunk<SoilResult<SoilType | null>, FeedQuery>(
       if (isAxiosError(error) && error.response?.status === 404) {
         return { data: null, source: "server" };
       }
-      if (!signal.aborted && useMock(error, user)) {
-        const soil = query.id === undefined
-          ? SOIL_TYPES[0]
-          : query.next
-            ? nextSoilType(query.id, SOIL_TYPES)
-            : findSoilType(String(query.id));
-        return { data: soil ?? null, source: "mock" };
-      }
+      if (!signal.aborted && useMock(error, user)) return mockFeed(query);
       return rejectWithValue(errorMessage(error));
     }
   },

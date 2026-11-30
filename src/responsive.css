@@ -1,0 +1,44 @@
+:root {
+  --soil-width: 1120px;
+}
+
+.soil-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.soil-detail { max-width: 970px; margin-inline: auto; }
+.soil-feed { max-width: 860px; margin-inline: auto; }
+
+@media (max-width: 359px) {
+  .soil-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 640px) {
+  .soil-page { padding: 32px 24px; }
+  .soil-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .soil-card .card-body { padding: 13px; }
+  .soil-card .card-title { font-size: 17px; }
+  .soil-card-stats { font-size: 13px; }
+  .soil-filter { max-width: 540px; }
+  .soil-feed-bottom { padding: 24px 28px 45px; }
+  .soil-detail-media { aspect-ratio: 16 / 9; }
+}
+
+@media (min-width: 960px) {
+  .soil-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .soil-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 0 24px 20px;
+  }
+  .soil-detail header { grid-column: 1 / -1; padding-inline: 0; }
+  .soil-detail-media { margin-inline: 0; }
+  .soil-detail-body { padding: 0; }
+  .soil-feed {
+    min-height: min(705px, calc(100dvh - var(--soil-nav-height)));
+    border-radius: 0 0 18px 18px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .soil-feed { min-height: 410px; }
+}

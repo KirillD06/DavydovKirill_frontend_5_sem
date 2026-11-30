@@ -1,7 +1,9 @@
 import { useState } from "react";
 
-export const DEFAULT_IMAGE = "/default.svg";
-export const DEFAULT_VIDEO = "/default.mp4";
+import { publicAsset } from "../runtime";
+
+export const DEFAULT_IMAGE = publicAsset("default.svg");
+export const DEFAULT_VIDEO = publicAsset("default.mp4");
 
 export function SoilImage({
   src,

@@ -1,13 +1,15 @@
 import type { SoilType } from "../types/soil-type";
 
+import { publicAsset } from "../runtime";
+
 export const SOIL_TYPES: readonly SoilType[] = [
   {
     id: 1,
     name: "Песок",
     description:
       "Рыхлый несвязный грунт из минеральных зёрен. Хорошо пропускает воду. При разработке котлована важно учитывать осыпание откосов и уровень грунтовых вод.",
-    imageUrl: "/media/sand.jpg",
-    videoUrl: "/media/sand.mp4",
+    imageUrl: publicAsset("media/sand.jpg"),
+    videoUrl: publicAsset("media/sand.mp4"),
     looseningFactor: 1.12,
     density: 1.65,
     likesCount: 12,
@@ -19,8 +21,8 @@ export const SOIL_TYPES: readonly SoilType[] = [
     name: "Супесь",
     description:
       "Песчаный грунт с небольшой примесью глины. Свойства зависят от влажности: при насыщении водой устойчивость откосов снижается.",
-    imageUrl: "/media/sandy-loam.jpg",
-    videoUrl: "/media/sandy-loam.mp4",
+    imageUrl: publicAsset("media/sandy-loam.jpg"),
+    videoUrl: publicAsset("media/sandy-loam.mp4"),
     looseningFactor: 1.15,
     density: 1.7,
     likesCount: 7,
@@ -32,8 +34,8 @@ export const SOIL_TYPES: readonly SoilType[] = [
     name: "Суглинок",
     description:
       "Связный грунт со значительным содержанием глинистых частиц. При разработке котлована необходимо учитывать влажность, пластичность и возможное налипание на рабочие органы техники.",
-    imageUrl: "/media/loam.jpg",
-    videoUrl: "/media/loam.mp4",
+    imageUrl: publicAsset("media/loam.jpg"),
+    videoUrl: publicAsset("media/loam.mp4"),
     looseningFactor: 1.22,
     density: 1.75,
     likesCount: 9,
@@ -45,8 +47,8 @@ export const SOIL_TYPES: readonly SoilType[] = [
     name: "Галечник",
     description:
       "Крупнообломочный грунт из окатанных каменных частиц с песчаным заполнителем. Для выбора техники учитываются размер включений и плотность сложения.",
-    imageUrl: "/media/gravel.jpg",
-    videoUrl: "/media/gravel.mp4",
+    imageUrl: publicAsset("media/gravel.jpg"),
+    videoUrl: publicAsset("media/gravel.mp4"),
     looseningFactor: 1.18,
     density: 1.95,
     likesCount: 10,
@@ -58,8 +60,8 @@ export const SOIL_TYPES: readonly SoilType[] = [
     name: "Известняк",
     description:
       "Скальный грунт осадочного происхождения. Способ разработки зависит от прочности и трещиноватости массива; может потребоваться предварительное рыхление.",
-    imageUrl: "/media/rock.jpg",
-    videoUrl: "/media/rock.mp4",
+    imageUrl: publicAsset("media/rock.jpg"),
+    videoUrl: publicAsset("media/rock.mp4"),
     looseningFactor: 1.48,
     density: 2.4,
     likesCount: 6,
@@ -71,8 +73,8 @@ export const SOIL_TYPES: readonly SoilType[] = [
     name: "Глина",
     description:
       "Связный пластичный грунт с высоким содержанием мелких частиц. При увлажнении свойства заметно меняются. Разработка требует учёта налипания и состояния откосов.",
-    imageUrl: "/media/clay.jpg",
-    videoUrl: "/media/clay.mp4",
+    imageUrl: publicAsset("media/clay.jpg"),
+    videoUrl: publicAsset("media/clay.mp4"),
     looseningFactor: 1.3,
     density: 1.8,
     likesCount: 4,
