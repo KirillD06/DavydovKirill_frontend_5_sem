@@ -20,7 +20,7 @@ function resource<T>(value: T): Resource<T> {
 const initialState = {
   catalog: resource<SoilResult<SoilType[]> | null>(null),
   feed: resource<SoilResult<SoilType | null> | null>(null),
-  draft: resource<SoilType | null>(null),
+  draft: resource<SoilType | null | undefined>(undefined),
   mutation: resource<null>(null),
 };
 
@@ -57,7 +57,7 @@ export const soilTypesReducer = createSlice({
         state.feed.error = action.payload ?? null;
       })
       .addCase(loadSoilDraft.pending, (state, action) => {
-        state.draft = { ...resource(null), requestId: action.meta.requestId };
+        state.draft = { ...resource(undefined), requestId: action.meta.requestId };
       })
       .addCase(loadSoilDraft.fulfilled, (state, action) => {
         if (state.draft.requestId !== action.meta.requestId) return;
@@ -65,7 +65,7 @@ export const soilTypesReducer = createSlice({
       })
       .addCase(loadSoilDraft.rejected, (state, action) => {
         if (state.draft.requestId !== action.meta.requestId) return;
-        state.draft = { ...resource(null), error: action.payload ?? null };
+        state.draft = { ...resource(undefined), error: action.payload ?? null };
       })
       .addCase(createSoilDraft.fulfilled, (state, action) => {
         if (state.mutation.requestId !== action.meta.requestId) return;
@@ -77,6 +77,7 @@ export const soilTypesReducer = createSlice({
       })
       .addCase(deleteSoilType.fulfilled, (state, action) => {
         if (state.mutation.requestId !== action.meta.requestId) return;
+        if (state.draft.value?.id === action.payload) state.draft = resource(null);
         const catalog = state.catalog.value;
         if (catalog) catalog.data = catalog.data.filter((soil) => soil.id !== action.payload);
       })

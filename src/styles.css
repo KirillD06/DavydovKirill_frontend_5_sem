@@ -59,7 +59,7 @@ a { color: inherit; }
   --bs-btn-color: var(--soil-ink);
   padding: 10px 13px;
   min-height: 42px;
-  border-radius: 12px;
+  border-radius: 0;
   font-size: 14px;
   font-weight: 750;
 }
@@ -427,7 +427,30 @@ a { color: inherit; }
 
 .soil-form h2 { font-size: 21px; }
 .soil-form-fields { display: grid; gap: 13px; }
-.soil-draft-media { height: 190px; margin-bottom: 14px; overflow: hidden; border-radius: 12px; }
+.soil-addition { max-width: 640px; margin-inline: auto; }
+.soil-addition .soil-form { border-radius: 8px; }
+.soil-form-hint, .soil-draft-files p { color: var(--soil-muted); font-size: 14px; }
+.soil-addition small { color: var(--soil-muted); }
+.soil-draft-status {
+  margin: 0 0 7px;
+  color: #735411;
+  font-size: 13px;
+  font-weight: 750;
+}
+.soil-draft-files, .soil-characteristics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.soil-characteristics > div { display: grid; align-content: end; }
+.soil-draft-files figure { padding: 8px; border: 1px solid var(--soil-line); margin-bottom: 13px; }
+.soil-draft-files figcaption { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.soil-draft-files p { margin: 0; }
+.soil-draft-files :where(img, video) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 360px) {
+  .soil-characteristics { grid-template-columns: 1fr; }
+}
+
 .soil-card-link { display: block; color: inherit; text-decoration: none; }
 .soil-card-link:hover { color: inherit; }
 .soil-card-delete { margin: 0 10px 10px; align-self: start; }
