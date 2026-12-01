@@ -54,7 +54,7 @@ export function TabBar() {
         >
           <Icon name="grid" /><span>Плитка</span>
         </Nav.Link>
-        {!pagesMode && (user ? (
+        {!pagesMode && user ? (
           <Nav.Link as="button" type="button" className="soil-tab" onClick={() => void logout()}>
             {pending ? <Spinner size="sm" animation="border" /> : <Icon name="user" />}
             <span>Выход</span>
@@ -63,7 +63,7 @@ export function TabBar() {
           <Nav.Link as={NavLink} to="/users/login" className="soil-tab">
             <Icon name="user" /><span>Вход</span>
           </Nav.Link>
-        ))}
+        )}
       </Nav>
     </Navbar>
   );
