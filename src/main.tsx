@@ -11,8 +11,23 @@ import "./responsive.css";
 
 const Router = pagesMode ? HashRouter : BrowserRouter;
 if (pagesMode && "serviceWorker" in navigator) {
+  const serviceWorker = navigator.serviceWorker;
+  let controlled = Boolean(serviceWorker.controller);
+  serviceWorker.addEventListener("controllerchange", () => {
+    if (controlled) {
+      window.location.reload();
+    }
+    controlled = true;
+  });
+
   window.addEventListener("load", () => {
-    void navigator.serviceWorker.register(publicAsset("sw.js")).catch(console.error);
+    void serviceWorker.register(publicAsset("sw.js")).then((registration) => {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && navigator.onLine) {
+          void registration.update().catch(console.error);
+        }
+      });
+    }).catch(console.error);
   });
 }
 

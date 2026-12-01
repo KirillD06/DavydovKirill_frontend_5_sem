@@ -41,12 +41,22 @@ async function cachedResponse(request, url) {
   });
 }
 
+async function appPage(request) {
+  try {
+    const response = await fetch(request, { cache: "no-cache" });
+    if (response.ok) return response;
+  } catch {
+    // The precached page is available when the network is down.
+  }
+  return cachedResponse(request, new URL("index.html", scope).href);
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (request.mode === "navigate" && url.origin + url.pathname === scope) {
-    event.respondWith(cachedResponse(request, new URL("index.html", scope).href));
+    event.respondWith(appPage(request));
   } else if (cachedFiles.has(url.href)) {
     event.respondWith(cachedResponse(request, url.href));
   }
