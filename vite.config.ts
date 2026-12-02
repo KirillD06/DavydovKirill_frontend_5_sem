@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import manifest from "./build/manifest.json";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, ".", "VITE_");
@@ -13,15 +14,29 @@ export default defineConfig(({ mode }) => {
     key: readFileSync(env.VITE_TLS_KEY),
     cert: readFileSync(env.VITE_TLS_CERT),
   } : undefined;
+  const manifestPath = lan ? "/" : "./";
 
   return {
     base: pages ? (env.VITE_PAGES_BASE || "/DavydovKirill_frontend_5_sem/") : "/",
     plugins: [react(), {
-      name: "soil-pages-manifest",
-      transformIndexHtml: () => pages ? [
-        { tag: "link", attrs: { rel: "manifest", href: "./manifest.webmanifest" } },
-        { tag: "link", attrs: { rel: "apple-touch-icon", href: "./icons/icon-192.png" } },
+      name: "soil-pwa-manifest",
+      transformIndexHtml: () => pages || lan ? [
+        { tag: "link", attrs: { rel: "manifest", href: `${manifestPath}manifest.webmanifest` } },
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: `${manifestPath}icons/icon-192.png` } },
       ] : [],
+      configureServer(server) {
+        if (!lan) return;
+        const lanManifest = JSON.stringify({
+          ...manifest,
+          name: "Типы грунтов — ЛР7",
+          short_name: "Грунты ЛР7",
+          start_url: "./soil_types",
+        });
+        server.middlewares.use("/manifest.webmanifest", (_request, response) => {
+          response.setHeader("Content-Type", "application/manifest+json; charset=utf-8");
+          response.end(lanManifest);
+        });
+      },
     }],
     server: {
       host: lan ? (env.VITE_LAN_HOST || "0.0.0.0") : "127.0.0.1",

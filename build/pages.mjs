@@ -1,23 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 
-const manifest = {
-  id: "./",
-  name: "Типы грунтов",
-  short_name: "Грунты",
-  lang: "ru",
-  start_url: "./#/soil_types",
-  scope: "./",
-  display: "standalone",
-  theme_color: "#f4d35e",
-  background_color: "#f6f7f2",
-  icons: [
-    { src: "./icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-    { src: "./icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-    { src: "./icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-  ],
-};
-await writeFile("dist/manifest.webmanifest", JSON.stringify(manifest, null, 2));
+await writeFile("dist/manifest.webmanifest", await readFile("build/manifest.json"));
 const files = (await readdir("dist", { recursive: true, withFileTypes: true }))
   .filter((entry) => entry.isFile() && entry.name !== "sw.js")
   .map((entry) => `${entry.parentPath}/${entry.name}`.replace(/^dist\//, ""))
