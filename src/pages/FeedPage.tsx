@@ -1,6 +1,6 @@
-import { useEffect } from "react";
-import { Button } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Alert, Button } from "react-bootstrap";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { formatSoilNumber } from "../types/soil-type";
 import { useAppDispatch, useAppSelector } from "../store";
 import { loadSoilType } from "../store/soilTypesThunks";
@@ -11,25 +11,60 @@ import { Icon } from "../components/Icon";
 import { usePageTitle } from "../hooks/usePageTitle";
 
 export function FeedPage() {
+  const { id } = useParams();
+  const hasIdParam = id !== undefined;
+  const soilId = id && /^[1-9][0-9]*$/.test(id) ? Number(id) : null;
+  const skipFetchIdRef = useRef<number | null>(null);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const user = useAppSelector((state) => state.auth.user);
   const feed = useAppSelector((state) => state.soilTypes.feed);
   const mutation = useAppSelector((state) => state.soilTypes.mutation);
-  const soil = feed.value?.data;
+  const loadedSoil = feed.value?.data ?? null;
+  const soil = hasIdParam
+    ? (soilId !== null && loadedSoil?.id === soilId ? loadedSoil : null)
+    : loadedSoil;
   const pending = Boolean(feed.requestId || mutation.requestId);
   usePageTitle(soil ? `Лента · ${soil.name}` : "Лента");
 
   useEffect(() => {
+    if (hasIdParam) {
+      if (soilId === null) return;
+      if (skipFetchIdRef.current === soilId) {
+        skipFetchIdRef.current = null;
+        return;
+      }
+      const request = dispatch(loadSoilType({ id: soilId }));
+      return () => request.abort();
+    }
+    skipFetchIdRef.current = null;
     const request = dispatch(loadSoilType({}));
     return () => request.abort();
-  }, [dispatch, user]);
+  }, [dispatch, hasIdParam, soilId, user]);
+
+  async function openNext() {
+    if (!soil) return;
+    const result = await dispatch(loadSoilType({ id: soil.id, next: "true" }));
+    if (loadSoilType.fulfilled.match(result) && result.payload.data) {
+      skipFetchIdRef.current = result.payload.data.id;
+      navigate(`/soil_types/feed/${result.payload.data.id}`, { replace: true });
+    }
+  }
 
   if (!soil) {
     return (
       <section className="soil-page">
         <h1>Лента грунтов</h1>
         <RequestStatus pending={pending} error={feed.error} />
-        {feed.value && <p>Опубликованных грунтов пока нет.</p>}
+        {hasIdParam && (soilId === null || (!pending && feed.value && !feed.error)) && (
+          <>
+            <Alert variant="light">Грунт с таким номером не найден.</Alert>
+            <Link to="/soil_types">Вернуться в плитку</Link>
+          </>
+        )}
+        {!hasIdParam && !pending && feed.value && !feed.error && (
+          <p>Опубликованных грунтов пока нет.</p>
+        )}
       </section>
     );
   }
@@ -54,9 +89,6 @@ export function FeedPage() {
               <span className="soil-collapse">Скрыть</span>
             </summary>
           </details>
-          <Link className="soil-more" to={`/soil_types/${soil.id}`}>
-            Подробнее о грунте <Icon name="next" />
-          </Link>
         </div>
         <div className="soil-feed-rail">
           <aside className="soil-feed-values" aria-label="Характеристики грунта">
@@ -74,7 +106,7 @@ export function FeedPage() {
             className="soil-feed-next"
             variant="warning"
             disabled={pending}
-            onClick={() => void dispatch(loadSoilType({ id: soil.id, next: "true" }))}
+            onClick={() => void openNext()}
             aria-label="Следующий грунт"
           >
             <Icon name="next" />

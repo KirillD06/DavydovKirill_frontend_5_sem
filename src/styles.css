@@ -38,7 +38,7 @@ a { color: inherit; }
   box-shadow: 0 0 48px #2633231a;
 }
 
-.soil-content { padding-bottom: var(--soil-nav-height); }
+.soil-content { display: flow-root; padding-bottom: var(--soil-nav-height); }
 .soil-page { padding: 26px 16px 24px; }
 
 .soil-content h1 {
@@ -272,7 +272,7 @@ a { color: inherit; }
 
 .soil-feed-content h1 {
   margin: 0 0 7px;
-  font-size: clamp(28px, 9vw, 35px);
+  font-size: clamp(26px, 7vw, 33px);
   overflow-wrap: anywhere;
   text-shadow: 0 2px 10px #12191099;
 }
@@ -303,24 +303,6 @@ a { color: inherit; }
 .soil-collapse, .soil-description[open] .soil-expand { display: none; }
 .soil-description[open] .soil-collapse { display: block; }
 
-.soil-more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 10px 8px 12px;
-  border: 1px solid #ffffff4d;
-  border-radius: 12px;
-  color: #fff;
-  background: #19221bd9;
-  font-size: 12px;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.soil-more:hover { color: #fff; background: #334138; }
-.soil-more svg { width: 15px; height: 15px; flex: none; }
 .soil-feed :where(a, button, summary):focus-visible { outline-color: #ffda65; }
 
 .soil-feed-rail { display: grid; justify-items: center; gap: 8px; }
@@ -356,68 +338,6 @@ a { color: inherit; }
 
 .soil-feed-next svg { width: 22px; height: 22px; }
 
-.soil-detail header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  color: var(--soil-muted);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.soil-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 4px 9px;
-  border: 1px solid var(--soil-line);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--soil-ink);
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.soil-back:hover { background: #f9edc1; color: var(--soil-ink); }
-.soil-back svg { width: 18px; height: 18px; }
-
-.soil-detail-media {
-  overflow: hidden;
-  margin-inline: 16px;
-  aspect-ratio: 1.55;
-  border-radius: 16px;
-  background: #252b25;
-}
-
-.soil-detail-body { padding: 19px 16px 22px; }
-.soil-detail-body h1 { margin-bottom: 9px; }
-.soil-detail p { margin: 0; color: var(--soil-muted); font-size: 14px; line-height: 1.6; }
-
-.soil-detail dl {
-  margin: 16px 0 13px;
-  padding: 2px 12px;
-  border: 1px solid var(--soil-line);
-  border-radius: 14px;
-  background: #fff;
-}
-
-.soil-detail dl > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 0;
-  font-size: 12px;
-}
-
-.soil-detail dl > div + div { border-top: 1px solid var(--soil-line); }
-.soil-detail dt { font-weight: 550; color: var(--soil-muted); }
-.soil-detail dd { margin: 0; font-weight: 750; white-space: nowrap; }
-.soil-detail dd.soil-likes { min-width: 24px; }
-.soil-detail dd.soil-likes svg { width: 16px; height: 16px; color: #916502; }
-
 .soil-form {
   padding: 15px;
   border: 1px solid var(--soil-line);
@@ -439,17 +359,15 @@ a { color: inherit; }
 }
 .soil-draft-files, .soil-characteristics {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 13px;
 }
-.soil-characteristics > div { display: grid; align-content: end; }
-.soil-draft-files figure { padding: 8px; border: 1px solid var(--soil-line); margin-bottom: 13px; }
-.soil-draft-files figcaption { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.soil-draft-files { margin-bottom: 13px; }
+.soil-characteristics > div { display: grid; }
+.soil-draft-files figure { padding: 10px; border: 1px solid var(--soil-line); border-radius: 8px; margin: 0; }
+.soil-draft-files figcaption { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
 .soil-draft-files p { margin: 0; }
-.soil-draft-files :where(img, video) { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-@media (max-width: 360px) {
-  .soil-characteristics { grid-template-columns: 1fr; }
-}
+.soil-draft-files :where(img, video) { display: block; width: 100%; max-height: 260px; aspect-ratio: 16 / 9; object-fit: cover; }
 
 .soil-card-link { display: block; color: inherit; text-decoration: none; }
 .soil-card-link:hover { color: inherit; }

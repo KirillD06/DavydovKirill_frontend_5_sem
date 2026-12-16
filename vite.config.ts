@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => {
     }],
     server: {
       host: lan ? (env.VITE_LAN_HOST || "0.0.0.0") : "127.0.0.1",
-      port: lan ? 3443 : 3000,
-      strictPort: true,
+      port: lan ? 3443 : Number(env.VITE_PORT || 3000),
+      strictPort: lan,
       https,
       proxy: {
         "^/api(?:/|$)": {

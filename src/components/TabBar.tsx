@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Nav, Navbar, Spinner } from "react-bootstrap";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { logoutUser } from "../api/users";
 import { errorMessage } from "../api/errors";
 import { useAppDispatch, useAppSelector } from "../store";
@@ -10,7 +10,6 @@ import { Icon } from "./Icon";
 import { pagesMode } from "../runtime";
 
 export function TabBar() {
-  const { pathname } = useLocation();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
@@ -50,7 +49,6 @@ export function TabBar() {
         ))}
         <Nav.Link
           as={NavLink} to="/soil_types" end className="soil-tab"
-          active={/^\/soil_types\/[0-9]+$/.test(pathname)}
         >
           <Icon name="grid" /><span>Плитка</span>
         </Nav.Link>

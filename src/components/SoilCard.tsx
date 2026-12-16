@@ -11,9 +11,9 @@ export function SoilCard({
   return (
     <Card className="soil-card">
       <Link
-        to={`/soil_types/${soil.id}`}
+        to={`/soil_types/feed/${soil.id}`}
         className="soil-card-link"
-        aria-label={`Подробнее: ${soil.name}`}
+        aria-label={`Открыть в ленте: ${soil.name}`}
       >
       <div className="soil-card-media">
         <SoilImage
